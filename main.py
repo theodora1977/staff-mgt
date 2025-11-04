@@ -7,7 +7,9 @@ from utils import (
     get_all_staff,
     get_single_staff_member,
     suspend_staff_member,
-    filter_staff_by_role
+    filter_staff_by_role,
+    update_staff_member,
+    delete_staff_member
 )
 
 
@@ -78,19 +80,20 @@ def main():
     #     print("Exiting the application.")
 
     # filter staff members by role
-    action = input("Do you want to filter staff members by role? (yes/no): ")
+   
+
+    
+
+        # """delete a staff member by id"""
+    action = input("do you want to delete a staff member? (yes/no): ")
     if action.lower() == "yes":
-        role = input("Enter staff member's role: ")
+        staff_id = input("enter staff member's ID: ")
         try:
-            staff_members = filter_staff_by_role(role)
-            print(json.dumps(staff_members, indent=2))
-        except ValueError as e:
-            print(f"Failed to filter staff members: {e}")
-    else:
-        print("Exiting the application.")
-
-
-
-
+            deleted_staff = delete_staff_member(staff_id)
+            print(f"staff member with ID {staff_id} has been deleted. \n\n")
+            print(json.dumps(deleted_staff, indent=2))
+        except ValueError as t:
+            print(f"failed to delete staff member {staff_id}: {t}")
+print("staff_db")            
 if __name__ == "__main__":
     main()
